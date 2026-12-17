@@ -1,0 +1,16 @@
+name = "amplivo-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Local development works with zero Cloudflare account:
+#   npx wrangler d1 migrations apply amplivo-db --local
+#   npx wrangler d1 execute amplivo-db --local --file=../db/seed.sql
+#   npx wrangler dev --local
+# Production: create the D1 database (free tier), set database_id, and set
+# the JWT_SECRET Worker secret (wrangler secret put JWT_SECRET).
+[[d1_databases]]
+binding = "DB"
+database_name = "amplivo-db"
+database_id = "235b5861-3a91-4019-80e6-cda7bacfc852"
+migrations_dir = "../migrations"
